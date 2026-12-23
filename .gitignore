@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/.externalNativeBuild/
+android/gradle-8.11-bin.zip
+
+# IDE
+.vscode/
+.idea/
+
+# Uploads
+backend/uploads/images/*
+backend/uploads/avatars/*
+!backend/uploads/.gitkeep
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# 部署私密文件 / 大文件
+deploy/.env
+deploy/seen-app.apk
+xuxue6060
+xuxue6060.pub
+
+# OS
+.DS_Store
+Thumbs.db

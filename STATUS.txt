@@ -1,0 +1,14 @@
+┌──────────────────────────────────────────────────┐
+│                  Seen Project                     │
+│              D13 ✅ → D14~D19 📱 Android          │
+├──────────────────────────────────────────────────┤
+│                                                   │
+│  Backend  ● FastAPI   http://localhost:8001       │
+│  Frontend ● Vue 3     http://localhost:5173       │
+│  Android  ○ 脚手架空壳, 未开发                     │
+│  Deploy   ○ 未开始                                 │
+│                                                   │
+│  启动后端:  cd F:\Seen\backend && python main.py  │
+│  启动前端:  cd F:\Seen\web\vue-project && npm run dev │
+│                                                   │
+└──────────────────────────────────────────────────┘

@@ -1,0 +1,67 @@
+# Seen — Docker Compose 生产部署
+# 用法: docker compose up -d
+
+services:
+  # ── MySQL 数据库 ──
+  mysql:
+    image: mysql:8.0
+    container_name: seen-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Seen@2024!}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-seen}
+      MYSQL_USER: ${MYSQL_USER:-seen}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-Seen@2024!}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    ports:
+      - "127.0.0.1:3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── FastAPI 后端 ──
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: seen-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      BACKEND_PORT: ${BACKEND_PORT:-8001}
+      DATABASE_URL: "mysql+pymysql://${MYSQL_USER:-seen}:${MYSQL_PASSWORD:-Seen@2024!}@mysql:3306/${MYSQL_DATABASE:-seen}"
+      SECRET_KEY: ${SECRET_KEY:-seen-secret-key-change-in-production}
+    volumes:
+      - seen-uploads:/app/uploads
+    expose:
+      - "${BACKEND_PORT:-8001}"
+
+  # ── Nginx 前端 + 反向代理 ──
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/frontend/Dockerfile
+    container_name: seen-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - seen-uploads:/usr/share/nginx/html/uploads:ro
+      # SSL 证书（部署后由 certbot 生成）
+      - letsencrypt-etc:/etc/letsencrypt:ro
+      - letsencrypt-www:/var/www/certbot
+
+volumes:
+  mysql-data:
+  seen-uploads:
+  letsencrypt-etc:
+  letsencrypt-www:
