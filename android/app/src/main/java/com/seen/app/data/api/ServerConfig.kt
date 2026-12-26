@@ -15,7 +15,7 @@ package com.seen.app.data.api
  */
 object ServerConfig {
     // ⚠️ 部署到生产环境时修改这里！
-    var BASE_URL: String = "https://vxoxq-240e-467-5b70-324d-28ab-be06-f953-7d21.run.pinggy-free.link/"
+    var BASE_URL: String = "https://seen.twocreate.cn/"
         private set
 
     fun setProduction(url: String) {
