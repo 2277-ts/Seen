@@ -3,6 +3,7 @@
 一个面向创作者的个人作品展馆平台：发布图片 / 文字作品，自定义分区，点赞、收藏、评论，并带访问量看板与排行榜。Web 端功能完整，另附一套 Android 客户端。
 
 - **在线体验**：https://seen.twocreate.cn （演示账号 `twocreate / twocreate123`）
+- **Android APK**：https://seen.twocreate.cn/downloads/seen-app.apk
 
 ## 功能
 
